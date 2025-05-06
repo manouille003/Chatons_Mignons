@@ -1,0 +1,31 @@
+<h1>Mon Panier</h1>
+
+<% if @cart.cart_items.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Titre</th>
+        <th>Prix</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @cart.cart_items.each do |item| %>
+        <tr>
+          <td><%= image_tag item.photo.image.variant(resize_to_limit: [100, 100]) if item.photo.image.attached? %></td>
+          <td><%= item.photo.title %></td>
+          <td><%= number_to_currency(item.photo.price) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <p><strong>Total :</strong> <%= number_to_currency(@cart.photos.sum(&:price)) %></p>
+
+  <%= button_to "Valider ma commande", orders_path, method: :post %>
+
+<% else %>
+  <p>Votre panier est vide.</p>
+<% end %>
+
+<%= link_to "Retour au catalogue", photos_path %>

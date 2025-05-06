@@ -1,0 +1,19 @@
+<h1>Catalogue de photos</h1>
+
+<% if user_signed_in? %>
+  <p>Bienvenue, <%= current_user.email %> | <%= button_to "Déconnexion", destroy_user_session_path, method: :delete %></p>
+<% else %>
+  <%= link_to "Se connecter", new_user_session_path %> ou
+  <%= link_to "Créer un compte", new_user_registration_path %>
+<% end %>
+
+<div class="photo-grid">
+  <% @photos.each do |photo| %>
+    <div class="photo-card">
+      <%= image_tag photo.image, width: 200 if photo.image.attached? %>
+      <h3><%= photo.title %></h3>
+      <p><%= number_to_currency(photo.price) %></p>
+      <%= link_to "Voir", photo_path(photo) %>
+    </div>
+  <% end %>
+</div>

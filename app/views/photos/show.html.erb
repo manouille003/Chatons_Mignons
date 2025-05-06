@@ -1,0 +1,16 @@
+<h1><%= @photo.title %></h1>
+
+<% if @photo.image.attached? %>
+  <%= image_tag @photo.image.variant(resize_to_limit: [800, 600]) %>
+<% end %>
+
+<p><strong>Description :</strong> <%= @photo.description %></p>
+<p><strong>Prix :</strong> <%= number_to_currency(@photo.price) %></p>
+
+<% if user_signed_in? %>
+  <%= button_to "Ajouter au panier", cart_items_path(photo_id: @photo.id), method: :post %>
+<% else %>
+  <p><%= link_to "Connectez-vous pour ajouter au panier", new_user_session_path %></p>
+<% end %>
+
+<%= link_to "Retour au catalogue", photos_path %>
